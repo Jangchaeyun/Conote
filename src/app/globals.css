@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", "Pretendard", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-surface: #0c0f1a;
+  --color-surface-elevated: #131825;
+  --color-border: rgba(148, 163, 184, 0.12);
+  --color-accent: #818cf8;
+  --color-accent-soft: rgba(129, 140, 248, 0.15);
+}
+
+body {
+  @apply text-slate-100 antialiased;
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+}
+
+/* 배경 그라데이션 */
+.page-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.18), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(139, 92, 246, 0.1), transparent),
+    var(--color-surface);
+}
+
+.note-bg {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(99, 102, 241, 0.08), transparent),
+    #0a0d14;
+}
+
+/* 카드 */
+.glass-card {
+  background: rgba(19, 24, 37, 0.7);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+}
+
+.glass-card-hover {
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.glass-card-hover:hover {
+  background: rgba(30, 36, 54, 0.8);
+  border-color: rgba(129, 140, 248, 0.25);
+  transform: translateY(-1px);
+}
+
+/* 버튼 */
+.btn-primary {
+  @apply px-5 py-3 rounded-xl font-semibold text-white transition-all duration-200;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  @apply px-4 py-2.5 rounded-xl font-medium text-slate-300 transition-all duration-200;
+  background: rgba(51, 65, 85, 0.5);
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover {
+  background: rgba(71, 85, 105, 0.6);
+  color: white;
+}
+
+.input-field {
+  @apply w-full rounded-xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-colors;
+  background: rgba(15, 20, 32, 0.8);
+  border: 1px solid var(--color-border);
+}
+.input-field:focus {
+  outline: none;
+  border-color: rgba(129, 140, 248, 0.5);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* 에디터 */
+.editor-shell {
+  @apply mx-auto w-full max-w-3xl;
+}
+
+.editor-paper {
+  background: rgba(16, 20, 32, 0.9);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  min-height: calc(100vh - 12rem);
+}
+
+.editor-toolbar {
+  @apply flex flex-wrap items-center gap-1 px-4 py-2.5;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(12, 15, 26, 0.6);
+  border-radius: 1rem 1rem 0 0;
+}
+
+.toolbar-btn {
+  @apply w-8 h-8 flex items-center justify-center rounded-lg text-sm text-slate-400 transition-colors;
+}
+.toolbar-btn:hover {
+  @apply text-slate-200;
+  background: rgba(129, 140, 248, 0.12);
+}
+.toolbar-btn-active {
+  @apply text-indigo-300;
+  background: var(--color-accent-soft);
+}
+
+.toolbar-divider {
+  @apply w-px h-5 mx-1;
+  background: var(--color-border);
+}
+
+/* TipTap */
+.ProseMirror {
+  @apply outline-none min-h-[55vh] px-8 py-8;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  color: #e2e8f0;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: "여기에 글을 작성하세요...";
+  color: #64748b;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror h1 {
+  @apply text-3xl font-bold mb-5 mt-2;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+}
+
+.ProseMirror h2 {
+  @apply text-xl font-semibold mb-3 mt-6;
+  color: #e2e8f0;
+}
+
+.ProseMirror p {
+  @apply mb-4;
+}
+
+.ProseMirror ul {
+  @apply list-disc pl-6 mb-4 space-y-1;
+}
+
+.ProseMirror ol {
+  @apply list-decimal pl-6 mb-4 space-y-1;
+}
+
+.ProseMirror li {
+  @apply pl-1;
+}
+
+.ProseMirror code {
+  @apply px-1.5 py-0.5 rounded text-sm;
+  background: rgba(99, 102, 241, 0.15);
+  color: #c7d2fe;
+}
+
+.ProseMirror blockquote {
+  @apply pl-4 my-4 italic;
+  border-left: 3px solid #6366f1;
+  color: #94a3b8;
+}
+
+.ProseMirror strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+/* 협업 커서 */
+.collaboration-cursor__caret {
+  border-left: 2px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-cursor__label {
+  border-radius: 6px 6px 6px 2px;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  left: -1px;
+  line-height: normal;
+  padding: 2px 7px;
+  position: absolute;
+  top: -1.5em;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* 로딩 */
+.loading-pulse {
+  @apply flex flex-col items-center justify-center gap-3 text-slate-400;
+}
+.loading-dot {
+  @apply w-2 h-2 rounded-full bg-indigo-400 animate-pulse;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* 노트 카드 */
+.note-card {
+  @apply w-full text-left p-4 rounded-xl transition-all duration-200;
+  background: rgba(15, 20, 32, 0.6);
+  border: 1px solid var(--color-border);
+}
+.note-card:hover {
+  background: rgba(30, 36, 54, 0.7);
+  border-color: rgba(129, 140, 248, 0.2);
+}

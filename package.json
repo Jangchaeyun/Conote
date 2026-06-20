@@ -1,0 +1,46 @@
+{
+  "name": "conote",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:next\" \"npm run dev:ws\"",
+    "dev:next": "next dev",
+    "dev:ws": "tsx watch server/index.ts",
+    "build": "next build",
+    "start": "concurrently \"node .next/standalone/server.js\" \"tsx server/index.ts\"",
+    "start:docker": "concurrently \"node server.js\" \"tsx server/index.ts\"",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@tiptap/extension-collaboration": "^2.11.5",
+    "@tiptap/extension-collaboration-cursor": "^2.11.5",
+    "@tiptap/pm": "^2.11.5",
+    "@tiptap/react": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "bcryptjs": "^3.0.3",
+    "ioredis": "^5.6.0",
+    "jsonwebtoken": "^9.0.3",
+    "lib0": "^0.2.99",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "uuid": "^11.1.0",
+    "ws": "^8.18.1",
+    "y-protocols": "^1.0.6",
+    "yjs": "^13.6.24",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.14",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.11",
+    "@types/react-dom": "^19.0.4",
+    "@types/uuid": "^10.0.0",
+    "@types/ws": "^8.18.0",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.8.2"
+  }
+}
